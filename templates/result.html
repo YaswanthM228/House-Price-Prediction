@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HouseAI | Prediction Result</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#020617,#0f172a,#1e1b4b);
+    overflow:hidden;
+    position:relative;
+}
+
+body::before{
+    content:'';
+    position:absolute;
+    width:500px;
+    height:500px;
+    background:#4f46e5;
+    left:-150px;
+    top:-150px;
+    filter:blur(180px);
+    opacity:.5;
+}
+
+body::after{
+    content:'';
+    position:absolute;
+    width:450px;
+    height:450px;
+    background:#06b6d4;
+    right:-120px;
+    bottom:-120px;
+    filter:blur(180px);
+    opacity:.4;
+}
+
+.card{
+    width:500px;
+    padding:50px;
+    border-radius:35px;
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.1);
+    backdrop-filter:blur(25px);
+    text-align:center;
+    box-shadow:0 20px 60px rgba(0,0,0,.5);
+    z-index:10;
+}
+
+.icon{
+    font-size:70px;
+    margin-bottom:20px;
+}
+
+h1{
+    color:white;
+    margin-bottom:15px;
+}
+
+.subtitle{
+    color:#cbd5e1;
+    margin-bottom:35px;
+}
+
+.price{
+    padding:25px;
+    border-radius:25px;
+    background:rgba(255,255,255,.07);
+    color:#67e8f9;
+    font-size:32px;
+    font-weight:700;
+    margin-bottom:35px;
+    transition:.4s;
+}
+
+.price:hover{
+    transform:scale(1.03);
+}
+
+.btn{
+    display:inline-block;
+    text-decoration:none;
+    color:white;
+    padding:16px 35px;
+    border-radius:50px;
+    margin:10px;
+    background:linear-gradient(90deg,#06b6d4,#2563eb,#7c3aed);
+    background-size:200%;
+    transition:.5s;
+}
+
+.btn:hover{
+    background-position:right;
+    transform:translateY(-6px);
+}
+
+.secondary{
+    background:rgba(255,255,255,.08);
+}
+
+</style>
+</head>
+<body>
+
+<div class="card">
+
+<div class="icon">
+🏡
+</div>
+
+<h1>Prediction Complete</h1>
+
+<p class="subtitle">
+Estimated market value generated successfully.
+</p>
+
+<div class="price">
+{{ prediction_text }}
+</div>
+
+<a href="/predict_page" class="btn">
+Predict Another House
+</a>
+
+<a href="/" class="btn secondary">
+Back Home
+</a>
+
+</div>
+
+</body>
+</html>
